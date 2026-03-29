@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{background:#0f172a;color:white;display:flex;justify-content:center;align-items:center;height:100vh;font-family:Arial;}
+.box{background:#1e293b;padding:25px;border-radius:20px;text-align:center;width:90%;max-width:400px;}
+button{padding:10px;margin:10px;border:none;border-radius:10px;background:#22c55e;color:white;cursor:pointer;}
+.item{margin:8px;}
+.footer{position:fixed;bottom:10px;width:100%;text-align:center;font-size:12px;}
+</style>
+</head>
+<body>
+
+<div class="box">
+
+<h2>🏆</h2>
+<p>Streak</p>
+
+<div>
+{% for u in leaderboard %}
+<p class="item">
+{% if loop.index==1 %}🥇{% elif loop.index==2 %}🥈{% elif loop.index==3 %}🥉{% endif %}
+{{u[0]}} &nbsp;&nbsp; - &nbsp;&nbsp; {{u[1]}} 🔥
+</p>
+{% endfor %}
+</div>
+
+<a href="/tasks"><button>Go to Tasks</button></a>
+
+{% if is_admin %}
+<button onclick="location.href='/reset'" style="background:red">Reset</button>
+{% endif %}
+
+</div>
+
+<div class="footer">
+<p>Made by</p>
+<b>Mohamed Abdelgabar</b><br>
+<a href="https://www.instagram.com/mohamed.abdo65?igsh=cm5rNzJvNmR5cGg4">Creator Profile</a>
+</div>
+
+</body>
+</html>

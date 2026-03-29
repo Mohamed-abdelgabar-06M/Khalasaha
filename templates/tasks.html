@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+background:#0f172a;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+font-family:Arial;
+margin:0;
+}
+
+.box{
+background:#1e293b;
+padding:25px;
+border-radius:20px;
+text-align:center;
+width:90%;
+max-width:400px;
+}
+
+form{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:10px;
+margin-bottom:10px;
+}
+
+input{
+padding:10px;
+width:65%;
+border-radius:10px;
+border:none;
+}
+
+.add{
+background:#22c55e;
+padding:10px;
+border:none;
+border-radius:10px;
+color:white;
+cursor:pointer;
+}
+
+.task{
+background:#334155;
+margin:10px 0;
+padding:10px 12px;
+border-radius:10px;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+font-size:14px;
+gap:10px;
+}
+
+.task span{
+flex:1;
+text-align:left;
+padding-right:10px;
+word-break:break-word;
+cursor:pointer;
+}
+
+.done{
+text-decoration:line-through;
+color:gray;
+}
+
+.clear-one{
+background:red;
+padding:6px 12px;
+border:none;
+border-radius:8px;
+color:white;
+cursor:pointer;
+margin-left:10px;
+}
+
+.clear-all{
+background:red;
+padding:8px 15px;
+border:none;
+border-radius:10px;
+color:white;
+cursor:pointer;
+margin-top:10px;
+}
+
+.back{
+background:#22c55e;
+padding:8px 15px;
+border:none;
+border-radius:10px;
+color:white;
+cursor:pointer;
+margin-top:10px;
+}
+
+.message{
+margin:12px 0;
+color:#22c55e;
+font-weight:bold;
+display:none;
+}
+
+.footer{
+position:fixed;
+bottom:10px;
+width:100%;
+text-align:center;
+font-size:12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>My Tasks</h2>
+<p>Tasks: {{tasks|length}}</p>
+
+<form method="POST" action="/add" id="form" onsubmit="playAddSound()">
+<input name="task" placeholder="Enter task">
+<button class="add">Add</button>
+</form>
+
+<p class="message" id="msg">All tasks completed 🎉🔥</p>
+
+{% for t in tasks %}
+<div class="task {{'done' if t[2]==1}}">
+<span onclick="completeTask('{{t[1]}}')">{{t[0]}}</span>
+<button class="clear-one" onclick="deleteTask(event, '{{t[1]}}')">Clear</button>
+</div>
+{% endfor %}
+
+<button class="clear-all" onclick="clearAll()">Clear All</button>
+<br>
+<a href="/dashboard"><button class="back">Back</button></a>
+
+</div>
+
+<div class="footer">
+<p>Made by</p>
+<b>Mohamed Abdelgabar</b><br>
+<a href="https://www.instagram.com/mohamed.abdo65?igsh=cm5rNzJvNmR5cGg4">Creator Profile</a>
+</div>
+
+<script>
+// 🔊 sound
+function sound(f){
+let a=new AudioContext(),
+o=a.createOscillator(),
+g=a.createGain();
+o.connect(g);
+g.connect(a.destination);
+o.frequency.value=f;
+o.start();
+g.gain.exponentialRampToValueAtTime(0.001,a.currentTime+0.3);
+o.stop(a.currentTime+0.3);
+}
+
+// ➕ Add
+function playAddSound(){
+    sound(600);
+}
+
+// ✔️ Complete
+function completeTask(id){
+sound(900);
+location.href="/complete/"+id;
+}
+
+// ❌ Delete one
+function deleteTask(e,id){
+e.stopPropagation();
+if(confirm("Delete task?")){
+sound(200);
+setTimeout(()=>{
+location.href="/delete/"+id;
+},200);
+}
+}
+
+// 🗑️ Clear all
+function clearAll(){
+if(confirm("Delete all tasks?")){
+sound(200);
+setTimeout(()=>{
+location.href="/clear";
+},200);
+}
+}
+
+// 🎉 show message
+setTimeout(()=>{
+let all=document.querySelectorAll(".task");
+let done=document.querySelectorAll(".done");
+
+if(all.length>0 && all.length===done.length){
+document.getElementById("msg").style.display="block";
+sound(900);
+}
+},500);
+</script>
+
+</body>
+</html>
